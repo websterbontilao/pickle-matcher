@@ -28,6 +28,10 @@ There is no dev/prod distinction in how the app behaves (no server, no env-gated
 
 Next.js 16 defaults to Turbopack, but `@serwist/next`'s webpack plugin doesn't support it, so both `dev` and `build` are pinned to `--webpack`. Don't drop that flag.
 
+### TanStack Redact
+
+`next.config.ts` wraps the config as `withRedact(withSerwist(nextConfig))`. Redact (`@tanstack/redact`, pre-1.0) swaps React's *browser* runtime for a smaller React-compatible one at build time; prerendering still uses real React, and so does Vitest. Rendering is synchronous (no time slicing), so don't rely on `useTransition`/`useDeferredValue` scheduling. Its Next adapter only accepts the Next minors it has tested (15.5, 16.0–16.4 as of 0.3.1) — upgrading Next past that means upgrading Redact first.
+
 ### `output: "export"` — no server, ever
 
 `next.config.ts` sets `output: "export"` permanently, because this app is deployed to GitHub Pages and has no server-side needs at all. Consequences that catch people out:
@@ -46,7 +50,7 @@ Next.js 16 defaults to Turbopack, but `@serwist/next`'s webpack plugin doesn't s
 4. **`lib/storage/sessionStorage.ts`** — the *only* code that touches `localStorage` directly (`loadSessionState`/`saveSessionState`), with `SessionStateSchema.safeParse` on load so corrupt/missing storage falls back to `EMPTY_SESSION_STATE` instead of crashing.
 5. **`lib/query/`** — a thin TanStack Query adapter over that one localStorage blob. `useSessionQuery` is the single source of truth (`queryKey: ['session']`); every other selector hook derives from it. `createSessionMutation.ts` wraps a mutation reducer with optimistic-update → localStorage-write → rollback-on-error, **and pipes every mutation's result through `fillOpenCourts`** (see below) — this is what makes court auto-advancement happen without every reducer needing to know about it.
 6. **`lib/hooks/`** — one-line hooks wrapping each mutation reducer via `useSessionMutation`, plus plain selector hooks (`usePlayers`, `useCourts`, etc.) in `useSessionState.ts`.
-7. **`components/`** — grouped by feature (`players/`, `setup/`, `round/`, `history/`, `session/`, `layout/`, `ui/` for shadcn primitives). No component ever imports `lib/storage` directly.
+7. **`components/`** — grouped by feature (`players/`, `setup/`, `round/`, `history/`, `session/`, `layout/`, `ui/` for shadcn primitives — on Base UI, except `dropdown-menu.tsx`, which is on `@ui-sdk/react` (beta, pinned to an exact version)). No component ever imports `lib/storage` directly.
 
 **Golden rule:** components/hooks never touch `localStorage` or the scheduling engine directly — always go through a mutation in `lib/mutations/` (invoked via a hook in `lib/hooks/`).
 

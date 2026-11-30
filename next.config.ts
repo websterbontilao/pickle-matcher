@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import withSerwistInit from "@serwist/next";
+import { withRedact } from "@tanstack/redact/next";
 import { basePath } from "./lib/basePath";
 
 const nextConfig: NextConfig = {
@@ -62,4 +63,4 @@ const withSerwist = withSerwistInit({
   })),
 });
 
-export default withSerwist(nextConfig);
+export default withRedact(withSerwist(nextConfig));

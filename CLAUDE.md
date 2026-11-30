@@ -30,7 +30,7 @@ Next.js 16 defaults to Turbopack, but `@serwist/next`'s webpack plugin doesn't s
 
 ### TanStack Redact
 
-`next.config.ts` wraps the config as `withRedact(withSerwist(nextConfig))`. Redact (`@tanstack/redact`, pre-1.0) swaps React's *browser* runtime for a smaller React-compatible one at build time; prerendering still uses real React, and so does Vitest. Rendering is synchronous (no time slicing), so don't rely on `useTransition`/`useDeferredValue` scheduling. Its Next adapter only accepts the Next minors it has tested (15.5, 16.0–16.4 as of 0.3.1) — upgrading Next past that means upgrading Redact first.
+`next.config.ts` wraps the config as `withRedact(withSerwist(nextConfig))`. Redact (`@tanstack/redact`, pre-1.0) swaps React's *browser* runtime for a smaller React-compatible one at build time; prerendering still uses real React, and so does Vitest. Rendering is synchronous (no time slicing), so don't rely on `useTransition`/`useDeferredValue` scheduling. Its Next adapter only accepts the Next minors it has tested (15.5, 16.0–16.4 as of 0.3.1; the app is on 16.4) — upgrading Next past that means upgrading Redact first.
 
 ### `output: "export"` — no server, ever
 

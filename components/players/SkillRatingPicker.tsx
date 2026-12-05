@@ -34,7 +34,7 @@ export function SkillRatingPicker({ player }: { player: Player }) {
           <button
             type="button"
             aria-label={`Skill rating ${label}, change`}
-            className="inline-flex h-5 shrink-0 items-center gap-0.5 rounded-full border px-1.5 text-[11px] font-normal tabular-nums text-muted-foreground transition-colors hover:text-foreground"
+            className="relative inline-flex h-5 shrink-0 items-center gap-0.5 rounded-full border px-1.5 text-[11px] font-normal tabular-nums text-muted-foreground transition-colors hover:text-foreground pointer-coarse:h-8 pointer-coarse:px-2.5 pointer-coarse:text-xs pointer-coarse:after:absolute pointer-coarse:after:-inset-2 pointer-coarse:after:content-['']"
           />
         }
       >

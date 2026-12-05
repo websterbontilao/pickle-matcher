@@ -30,7 +30,7 @@ export function FormatToggle() {
             disabled={locked}
             onClick={() => setFormat.mutate({ format })}
             className={cn(
-              "flex-1 rounded-sm py-1.5 text-sm font-medium capitalize transition-colors",
+              "flex-1 rounded-sm py-1.5 text-sm font-medium capitalize transition-colors pointer-coarse:py-3",
               settings.format === format ? "bg-foreground text-background" : "text-muted-foreground",
               locked && settings.format !== format && "opacity-40",
               !locked && settings.format !== format && "hover:bg-muted",

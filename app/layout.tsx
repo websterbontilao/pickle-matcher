@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { QueryProvider } from "@/lib/query/provider";
 import { ThemeProvider } from "@/lib/theme/provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { TopNav } from "@/components/layout/TopNav";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { ResetSessionButton } from "@/components/session/ResetSessionButton";
@@ -42,7 +41,6 @@ export const viewport: Viewport = {
   themeColor: "#16a34a",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
 };
 
 export default function RootLayout({
@@ -59,18 +57,16 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <QueryProvider>
-            <TooltipProvider>
-              <header className="flex items-center justify-between border-b px-3 py-1.5">
-                <span className="text-sm font-semibold tracking-tight">Pickle Matcher</span>
-                <div className="flex items-center gap-1">
-                  <ThemeToggle />
-                  <ResetSessionButton />
-                </div>
-              </header>
-              <TopNav />
-              <main className="flex-1">{children}</main>
-              <Toaster />
-            </TooltipProvider>
+            <header className="flex items-center justify-between border-b px-3 py-1.5 pointer-coarse:py-0">
+              <span className="text-sm font-semibold tracking-tight">Pickle Matcher</span>
+              <div className="flex items-center gap-1">
+                <ThemeToggle />
+                <ResetSessionButton />
+              </div>
+            </header>
+            <TopNav />
+            <main className="flex-1">{children}</main>
+            <Toaster />
           </QueryProvider>
         </ThemeProvider>
       </body>

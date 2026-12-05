@@ -1,5 +1,5 @@
 import { Armchair, Lock, Sparkles, Zap } from "lucide-react";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { Popover } from "@base-ui/react/popover";
 import { REST_REASON } from "@/lib/engine/restRules";
 import { nextUpOrder } from "@/lib/mutations/forecast";
 import type { SessionState } from "@/lib/schemas";
@@ -8,15 +8,27 @@ const GUARANTEED_REASON = "Guaranteed to play next — sat out too many times in
 const NEWCOMER_REASON = "New player — first in line for their first match";
 const PLANNED_REASON = "Locked into a planned match on the Upcoming tab";
 
+// A popover, not a tooltip: tooltips never open on touch, and this is
+// mostly used on phones. Still opens on hover for mouse users.
 function StatusIcon({ icon: Icon, label, className }: { icon: typeof Armchair; label: string; className: string }) {
   return (
-    <Tooltip>
-      <TooltipTrigger render={<button type="button" className="align-middle" />}>
+    <Popover.Root>
+      <Popover.Trigger
+        openOnHover
+        delay={0}
+        aria-label={label}
+        className="-my-1 inline-flex size-6 items-center justify-center self-center rounded-sm pointer-coarse:-my-3 pointer-coarse:size-11"
+      >
         <Icon className={className} />
-        <span className="sr-only">{label}</span>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Positioner side="top" sideOffset={4} className="isolate z-50">
+          <Popover.Popup className="max-w-xs rounded-md bg-foreground px-3 py-1.5 text-xs text-background shadow-md">
+            {label}
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
 
@@ -49,7 +61,7 @@ export function NextUpList({ state }: { state: SessionState }) {
                 key={unit.playerIds.join("+")}
                 className="flex items-center justify-between gap-2 px-3 py-1.5 text-sm"
               >
-                <span className="flex items-baseline gap-1.5">
+                <span className="flex min-w-0 items-baseline gap-1.5">
                   <span className="w-4 shrink-0 text-xs tabular-nums text-muted-foreground">{i + 1}</span>
                   <span>{unitPlayers.map((p) => p?.name ?? "Unknown").join(" & ")}</span>
                   {unit.plannedIndex !== null && (

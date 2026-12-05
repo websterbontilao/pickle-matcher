@@ -28,37 +28,46 @@ function playerOf(id: string, players: Player[]): Player | undefined {
   return players.find((p) => p.id === id);
 }
 
+function teamNames(ids: string[], players: Player[]): string[] {
+  return ids.map((id) => playerOf(id, players)?.name ?? "Unknown");
+}
+
 function teamLabel(ids: string[], players: Player[]): string {
-  return ids.map((id) => playerOf(id, players)?.name ?? "Unknown").join(" & ");
+  return teamNames(ids, players).join(" & ");
 }
 
 function PlayerLabel({ name, winner }: { name: string; winner: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-1 text-sm", winner && "font-semibold")}>
+    <span className={cn("inline-flex min-w-0 items-center gap-1 text-center text-sm wrap-anywhere", winner && "font-semibold")}>
       {winner && <Trophy className="size-3.5 shrink-0" />}
-      {name}
+      <span className="min-w-0">{name}</span>
     </span>
   );
 }
 
 function WinnerButton({
-  label,
+  names,
   isWinner,
   decided,
   onConfirm,
 }: {
-  label: string;
+  names: string[];
   isWinner: boolean;
   decided: boolean;
   onConfirm: () => void;
 }) {
+  const label = names.join(" & ");
   const content = (
     <>
       {isWinner && <Trophy className="size-4" />}
-      {label}
+      <span className="flex min-w-0 flex-col leading-tight wrap-anywhere">
+        {names.map((name, i) => (
+          <span key={i}>{name}</span>
+        ))}
+      </span>
     </>
   );
-  const buttonClassName = "min-h-14 gap-1.5 text-base font-semibold";
+  const buttonClassName = "h-auto min-h-14 min-w-0 gap-1.5 py-2 text-base font-semibold whitespace-normal";
 
   if (isWinner) {
     return (
@@ -232,13 +241,13 @@ export function CourtCard({
           ) : (
             <div className="grid grid-cols-2 gap-2">
               <WinnerButton
-                label={teamLabel(match.teamA, players)}
+                names={teamNames(match.teamA, players)}
                 isWinner={match.winner === "A"}
                 decided={decided}
                 onConfirm={() => handleConfirm("A")}
               />
               <WinnerButton
-                label={teamLabel(match.teamB, players)}
+                names={teamNames(match.teamB, players)}
                 isWinner={match.winner === "B"}
                 decided={decided}
                 onConfirm={() => handleConfirm("B")}

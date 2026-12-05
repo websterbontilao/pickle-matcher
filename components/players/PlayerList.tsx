@@ -44,7 +44,7 @@ function SortHeader({
         type="button"
         onClick={() => onSort(column.key)}
         className={cn(
-          "inline-flex items-center gap-0.5 whitespace-nowrap hover:text-foreground",
+          "inline-flex items-center gap-0.5 whitespace-nowrap hover:text-foreground pointer-coarse:min-h-11 pointer-coarse:min-w-11",
           active ? "text-foreground" : "text-muted-foreground",
         )}
       >

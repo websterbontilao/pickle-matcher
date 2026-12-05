@@ -35,7 +35,7 @@ function Segmented<T extends string>({
           disabled={locked}
           onClick={() => onChange(option.value)}
           className={cn(
-            "flex-1 rounded-sm py-1.5 text-sm font-medium transition-colors",
+            "flex-1 rounded-sm py-1.5 text-sm font-medium transition-colors pointer-coarse:py-3",
             value === option.value ? "bg-foreground text-background" : "text-muted-foreground",
             locked && value !== option.value && "opacity-40",
             !locked && value !== option.value && "hover:bg-muted",

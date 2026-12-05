@@ -7,7 +7,7 @@ export function SwapTip() {
   const [open, setOpen] = useState(false);
   return (
     <div className="mx-3 mt-2 text-xs text-muted-foreground">
-      <button type="button" onClick={() => setOpen((o) => !o)} className="flex items-center gap-1">
+      <button type="button" onClick={() => setOpen((o) => !o)} className="flex items-center gap-1 pointer-coarse:min-h-11">
         {open ? <ChevronDown className="size-3" /> : <ChevronRight className="size-3" />}
         How do swaps work?
       </button>

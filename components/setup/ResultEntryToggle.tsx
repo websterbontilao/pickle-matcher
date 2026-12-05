@@ -30,7 +30,7 @@ export function ResultEntryToggle() {
             type="button"
             onClick={() => setResultEntry.mutate({ resultEntry: value })}
             className={cn(
-              "flex-1 rounded-sm py-1.5 text-sm font-medium transition-colors",
+              "flex-1 rounded-sm py-1.5 text-sm font-medium transition-colors pointer-coarse:py-3",
               settings.resultEntry === value ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted",
             )}
           >

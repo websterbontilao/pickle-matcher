@@ -24,11 +24,16 @@ export function PlayerSlotBox({
   onSwap: (inPlayerId: string) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-1.5 rounded-md border px-2 py-1.5 text-sm">
-      <span className="truncate">{player.name}</span>
+    <div
+      className="flex min-w-0 max-w-full items-center justify-between gap-1.5 rounded-md border px-2 py-1.5 text-sm pointer-coarse:py-0 pointer-coarse:pr-0"
+      title={player.name}
+    >
+      <span className="min-w-0 truncate">{player.name}</span>
       {swappable && (
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="ghost" size="icon" className="size-6 shrink-0" />}>
+          <DropdownMenuTrigger
+            render={<Button variant="ghost" size="icon" className="size-6 shrink-0" aria-label={`Swap ${player.name}`} />}
+          >
             <ArrowLeftRight className="size-3.5" />
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">

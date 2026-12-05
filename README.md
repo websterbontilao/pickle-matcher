@@ -17,7 +17,7 @@ A courtside PWA for running pickleball round-robin sessions — no server, no ac
 - **Installable and offline-capable** — add it to your home screen and it works with no signal at the courts.
 - **Dark mode**, and everything persisted locally — close the tab, reopen later, pick up where you left off.
 
-See [`TASK.md`](./TASK.md) for the original product spec and [`CLAUDE.md`](./CLAUDE.md) for architecture notes (a few product decisions have since diverged from the original spec — noted there).
+See [`TASK.md`](./TASK.md) for the original product spec and [`CLAUDE.md`](./CLAUDE.md) for architecture notes (a few product decisions have since diverged from the original spec — noted there). UI conventions are in [`DESIGN.md`](./DESIGN.md).
 
 ## Getting started
 

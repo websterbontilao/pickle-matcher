@@ -40,18 +40,27 @@ function KitchenStrip({ highlighted }: { highlighted?: boolean }) {
   );
 }
 
+// basis-0 + min-w-0 keep both halves equal width so a long name can't push
+// the net off-centre or squeeze the other team out of view.
 function CourtHalf({ slots, highlighted }: { slots: ReactNode[]; highlighted?: boolean }) {
   if (slots.length <= 1) {
     return (
-      <div className={cn("flex flex-1 items-center justify-center px-3 py-6", highlighted && "bg-primary/10")}>
+      <div
+        className={cn(
+          "flex min-w-0 flex-1 basis-0 items-center justify-center px-2 py-6 sm:px-3",
+          highlighted && "bg-primary/10",
+        )}
+      >
         {slots[0] ?? <span className="text-sm text-muted-foreground">—</span>}
       </div>
     );
   }
   return (
-    <div className={cn("flex flex-1 flex-col divide-y divide-foreground/10", highlighted && "bg-primary/10")}>
-      <div className="flex flex-1 items-center justify-center px-3 py-3">{slots[0]}</div>
-      <div className="flex flex-1 items-center justify-center px-3 py-3">{slots[1]}</div>
+    <div
+      className={cn("flex min-w-0 flex-1 basis-0 flex-col divide-y divide-foreground/10", highlighted && "bg-primary/10")}
+    >
+      <div className="flex min-w-0 flex-1 items-center justify-center px-2 py-3 sm:px-3">{slots[0]}</div>
+      <div className="flex min-w-0 flex-1 items-center justify-center px-2 py-3 sm:px-3">{slots[1]}</div>
     </div>
   );
 }

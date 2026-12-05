@@ -18,6 +18,7 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        subtle: "text-muted-foreground hover:text-foreground aria-expanded:text-foreground",
       },
       size: {
         default:
@@ -31,6 +32,10 @@ const buttonVariants = cva(
         "icon-sm":
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
+        inline: "h-auto gap-1 rounded-sm p-0 text-xs",
+        // Too small to grow to 44px in a table row, so on touch screens it
+        // gets an invisible hit area instead (see globals.css).
+        chip: "relative h-5 gap-0.5 rounded-full px-1.5 text-[11px] font-normal [&_svg:not([class*='size-'])]:size-3 pointer-coarse:h-8 pointer-coarse:px-2.5 pointer-coarse:text-xs pointer-coarse:after:absolute pointer-coarse:after:-inset-2 pointer-coarse:after:content-['']",
       },
     },
     defaultVariants: {
@@ -49,6 +54,7 @@ function Button({
   return (
     <ButtonPrimitive
       data-slot="button"
+      data-size={size}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />

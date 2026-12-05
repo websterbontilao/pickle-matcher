@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,10 +32,11 @@ export function SkillRatingPicker({ player }: { player: Player }) {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <button
-            type="button"
+          <Button
+            variant="outline"
+            size="chip"
             aria-label={`Skill rating ${label}, change`}
-            className="inline-flex h-5 shrink-0 items-center gap-0.5 rounded-full border px-1.5 text-[11px] font-normal tabular-nums text-muted-foreground transition-colors hover:text-foreground"
+            className="tabular-nums text-muted-foreground"
           />
         }
       >

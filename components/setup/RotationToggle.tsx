@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useSessionState, useSettings } from "@/lib/hooks/useSessionState";
 import { anyMatchStarted, hasSessionStarted } from "@/lib/mutations/settings";
 import { useSetRotation, useSetStackNewcomers } from "@/lib/hooks/useSettingsMutations";
@@ -14,39 +14,6 @@ const NEWCOMER_OPTIONS = [
   { value: "back", label: "Join the stack" },
   { value: "next", label: "Play next match" },
 ] as const;
-
-function Segmented<T extends string>({
-  options,
-  value,
-  onChange,
-  locked = false,
-}: {
-  options: readonly { value: T; label: string }[];
-  value: T;
-  onChange: (value: T) => void;
-  locked?: boolean;
-}) {
-  return (
-    <div className="flex rounded-md border p-0.5">
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          disabled={locked}
-          onClick={() => onChange(option.value)}
-          className={cn(
-            "flex-1 rounded-sm py-1.5 text-sm font-medium transition-colors",
-            value === option.value ? "bg-foreground text-background" : "text-muted-foreground",
-            locked && value !== option.value && "opacity-40",
-            !locked && value !== option.value && "hover:bg-muted",
-          )}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 /** How players are picked for each match. Locked once the session starts,
  * like format; the newcomer choice stays changeable. */
@@ -71,10 +38,10 @@ export function RotationToggle() {
                 : "Locked — use Stop session on Round to edit"}
           </span>
         </div>
-        <Segmented
+        <SegmentedControl
           options={ROTATIONS}
           value={rotation}
-          locked={locked}
+          disabled={locked}
           onChange={(value) => setRotation.mutate({ rotation: value })}
         />
       </div>
@@ -84,7 +51,7 @@ export function RotationToggle() {
             <h3 className="text-sm font-medium">New players</h3>
             <span className="text-xs text-muted-foreground">When someone is added mid-session</span>
           </div>
-          <Segmented
+          <SegmentedControl
             options={NEWCOMER_OPTIONS}
             value={settings.stackNewcomers ?? "back"}
             onChange={(value) => setStackNewcomers.mutate({ stackNewcomers: value })}

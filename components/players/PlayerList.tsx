@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { PlayerRow } from "./PlayerRow";
 import { useSessionState } from "@/lib/hooks/useSessionState";
@@ -40,17 +41,15 @@ function SortHeader({
       className={cn(column.align === "right" && "text-right")}
       aria-sort={active ? (sort.direction === "asc" ? "ascending" : "descending") : "none"}
     >
-      <button
-        type="button"
+      <Button
+        variant="subtle"
+        size="inline"
         onClick={() => onSort(column.key)}
-        className={cn(
-          "inline-flex items-center gap-0.5 whitespace-nowrap hover:text-foreground pointer-coarse:min-h-11 pointer-coarse:min-w-11",
-          active ? "text-foreground" : "text-muted-foreground",
-        )}
+        className={cn("gap-0.5 text-sm font-medium", active && "text-foreground")}
       >
         {column.label}
         {active && <Arrow className="size-3" />}
-      </button>
+      </Button>
     </TableHead>
   );
 }

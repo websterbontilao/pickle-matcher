@@ -52,6 +52,8 @@ Next.js 16 defaults to Turbopack, but `@serwist/next`'s webpack plugin doesn't s
 6. **`lib/hooks/`** — one-line hooks wrapping each mutation reducer via `useSessionMutation`, plus plain selector hooks (`usePlayers`, `useCourts`, etc.) in `useSessionState.ts`.
 7. **`components/`** — grouped by feature (`players/`, `setup/`, `round/`, `history/`, `session/`, `layout/`, `ui/` for shadcn primitives — on Base UI, except `dropdown-menu.tsx`, which is on `@ui-sdk/react` (beta, pinned to an exact version)). No component ever imports `lib/storage` directly.
 
+**UI and design conventions** (which component to use, touch targets, long names, theming, how to check UI changes) are in [`DESIGN.md`](./DESIGN.md). Read it before changing anything under `components/`, and update it, not this file, when a design rule changes.
+
 **Golden rule:** components/hooks never touch `localStorage` or the scheduling engine directly — always go through a mutation in `lib/mutations/` (invoked via a hook in `lib/hooks/`).
 
 ### The scheduling engine (`lib/engine/generateNextMatch.ts`)

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useSettings } from "@/lib/hooks/useSessionState";
 import { useSetResultEntry } from "@/lib/hooks/useSettingsMutations";
 
@@ -23,21 +23,11 @@ export function ResultEntryToggle() {
           {settings.resultEntry === "score" ? "Higher score wins" : "Tap the winning team"}
         </span>
       </div>
-      <div className="flex rounded-md border p-0.5">
-        {OPTIONS.map(({ value, label }) => (
-          <button
-            key={value}
-            type="button"
-            onClick={() => setResultEntry.mutate({ resultEntry: value })}
-            className={cn(
-              "flex-1 rounded-sm py-1.5 text-sm font-medium transition-colors pointer-coarse:py-3",
-              settings.resultEntry === value ? "bg-foreground text-background" : "text-muted-foreground hover:bg-muted",
-            )}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        options={OPTIONS}
+        value={settings.resultEntry}
+        onChange={(resultEntry) => setResultEntry.mutate({ resultEntry })}
+      />
     </div>
   );
 }

@@ -132,8 +132,9 @@
      In the base layer so a component's own larger min-h-* still wins. */
   @media (pointer: coarse) {
     /* Matched by Button's class, not data-slot: dialog/menu triggers that
-       render a Button overwrite its data-slot with their own. */
-    .group\/button {
+       render a Button overwrite its data-slot with their own. Chips use an
+       invisible hit area instead (size "chip" in button.tsx). */
+    .group\/button:not([data-size="chip"]) {
       min-height: 2.75rem;
       min-width: 2.75rem;
     }

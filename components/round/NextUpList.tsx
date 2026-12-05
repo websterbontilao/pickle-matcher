@@ -1,5 +1,6 @@
 import { Armchair, Lock, Sparkles, Zap } from "lucide-react";
 import { Popover } from "@base-ui/react/popover";
+import { Button } from "@/components/ui/button";
 import { REST_REASON } from "@/lib/engine/restRules";
 import { nextUpOrder } from "@/lib/mutations/forecast";
 import type { SessionState } from "@/lib/schemas";
@@ -17,7 +18,7 @@ function StatusIcon({ icon: Icon, label, className }: { icon: typeof Armchair; l
         openOnHover
         delay={0}
         aria-label={label}
-        className="-my-1 inline-flex size-6 items-center justify-center self-center rounded-sm pointer-coarse:-my-3 pointer-coarse:size-11"
+        render={<Button variant="ghost" size="icon-xs" className="-my-1 self-center pointer-coarse:-my-3" />}
       >
         <Icon className={className} />
       </Popover.Trigger>
